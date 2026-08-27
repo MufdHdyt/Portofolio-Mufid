@@ -291,14 +291,13 @@ html {
   box-shadow: 8px 8px 0 #d7b59f;
 }
 
-.contact-form label {
+.contact-form h3 {
   margin-bottom: 0.4rem;
   font-size: 0.9rem;
   font-weight: bold;
 }
 
-.contact-form input,
-.contact-form textarea {
+.contact-form input {
   width: 100%;
   box-sizing: border-box;
   margin-bottom: 1.2rem;
@@ -309,54 +308,76 @@ html {
   color: var(--brown);
   background-color: var(--cream);
   font: inherit;
-  resize: vertical;
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
+.contact-form input:focus {
   border-color: var(--terracotta);
   box-shadow: 0 0 0 3px rgba(181, 111, 82, 0.15);
 }
 
-.contact-form button {
+.contact-form a {
   align-self: flex-start;
   padding: 0.75rem 1.2rem;
-  border: 0;
+  border: 2px solid var(--terracotta-dark);
   border-radius: 6px;
   color: var(--cream-light);
   background-color: var(--terracotta-dark);
   font: inherit;
-  cursor: pointer;
+  text-decoration: none;
   transition: transform 180ms ease, background-color 180ms ease;
 }
 
-.contact-form button:hover {
+.contact-form a:hover {
   background-color: var(--terracotta);
+  border-color: var(--terracotta);
   transform: translateY(-3px);
 }
 
-.contact-form button i {
+.contact-form a i {
   margin-left: 0.4rem;
+  vertical-align: middle;
 }
 
 .map-box {
   min-height: 360px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
   background-color: var(--cream);
-  background-image: linear-gradient(135deg, transparent 25%, rgba(201, 173, 149, 0.18) 25%, rgba(201, 173, 149, 0.18) 50%, transparent 50%, transparent 75%, rgba(201, 173, 149, 0.18) 75%);
-  background-size: 32px 32px;
+}
+
+.map-box iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  display: block;
+  border: 0;
+}
+
+.map-info {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: max-content;
+  max-width: calc(100% - 1.4rem);
+  height: 36px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background-color: rgba(255, 250, 242, 0.94);
+  box-shadow: 0 4px 12px rgba(63, 48, 37, 0.15);
+  pointer-events: none;
 }
 
 .map-icon {
-  width: 58px;
-  height: 58px;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  margin-bottom: 1rem;
   border-radius: 50%;
   color: var(--cream-light);
   background-color: var(--terracotta);
@@ -364,34 +385,30 @@ html {
 }
 
 .map-icon i {
-  font-size: 1.5rem;
+  font-size: 0.75rem;
 }
 
 .map-box h3 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.1rem;
+  font-size: 0.7rem;
+  white-space: nowrap;
 }
 
 .map-box p {
-  margin: 0 0 1rem;
+  margin: 0;
   color: var(--brown-soft);
-}
-
-.map-box span {
-  padding: 0.4rem 0.8rem;
-  border-radius: 20px;
-  color: var(--terracotta-dark);
-  background-color: var(--cream-light);
-  font-size: 0.85rem;
+  font-size: 0.55rem;
+  line-height: 1.2;
 }
 
 @keyframes floating-map {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translateY(2px);
   }
 
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-2px);
   }
 }
 
@@ -553,6 +570,10 @@ html {
   }
 
   .map-box {
+    min-height: 250px;
+  }
+
+  .map-box iframe {
     min-height: 250px;
   }
 
