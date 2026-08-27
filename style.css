@@ -163,7 +163,6 @@ html {
 
 #testimoni h2 {
   font-size: 35px;
-  text-align: center;
   height: 4rem;
 
 }
@@ -237,7 +236,6 @@ html {
 /* contact */
 #contact {
   background-color: #eadcca;
-  border-top: 1px solid #eadcca;
   padding: 5rem;
   overflow: hidden;
 }
@@ -279,7 +277,6 @@ html {
 .map-box {
   width: 50%;
   box-sizing: border-box;
-  padding: 2rem;
   border: 2px solid #c9ad95;
   border-radius: 12px;
 }
@@ -287,6 +284,7 @@ html {
 .contact-form {
   display: flex;
   flex-direction: column;
+  padding: 2rem;
   background-color: var(--cream-light);
   box-shadow: 8px 8px 0 #d7b59f;
 }
@@ -297,7 +295,8 @@ html {
   font-weight: bold;
 }
 
-.contact-form input {
+.contact-form input,
+.contact-form textarea {
   width: 100%;
   box-sizing: border-box;
   margin-bottom: 1.2rem;
@@ -308,15 +307,18 @@ html {
   color: var(--brown);
   background-color: var(--cream);
   font: inherit;
+  resize: vertical;
 }
 
-.contact-form input:focus {
+.contact-form input:focus,
+.contact-form textarea:focus {
   border-color: var(--terracotta);
   box-shadow: 0 0 0 3px rgba(181, 111, 82, 0.15);
 }
 
 .contact-form a {
   align-self: flex-start;
+  margin-top: 0.5rem;
   padding: 0.75rem 1.2rem;
   border: 2px solid var(--terracotta-dark);
   border-radius: 6px;
@@ -476,9 +478,12 @@ html {
     gap: 1.5rem;
   }
 
-  .contact-form,
-  .map-box {
+  .contact-form {
     padding: 1.5rem;
+  }
+
+  .map-box {
+    padding: 0;
   }
 }
 
