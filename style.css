@@ -38,6 +38,20 @@ html {
   color: var(--terracotta-dark);
 }
 
+.Logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: 2rem;
+}
+
+.Logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
 .menu a {
   margin: 2rem;
   text-decoration: none;
@@ -495,6 +509,11 @@ html {
 
   .Logo h1 {
     margin: 0.5rem 0;
+  }
+
+  .Logo img {
+    width: 36px;
+    height: 36px;
   }
 
   .menu {
